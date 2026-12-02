@@ -118,7 +118,7 @@ func (w *Exporter) Export(ctx context.Context, report dikireport.Report) (any, e
 // metadata. A URL without any template actions is returned unchanged. Referencing an
 // unsupported field (e.g. {{ .ComplianceScanMeta.Name }}) results in an error.
 func (w *Exporter) renderURL() (string, error) {
-	tmpl, err := template.New("webhookURL").Option("missingkey=error").Parse(w.Config.URL)
+	tmpl, err := template.New("webhookURL").Parse(w.Config.URL)
 	if err != nil {
 		return "", err
 	}
